@@ -10,9 +10,6 @@ Projeto desenvolvido para praticar lógica de programação utilizando JavaScrip
 - Identificação da situação do aluno (Aprovado, Recuperação ou Reprovado).
 - Listagem de alunos cadastrados.
 - Estatísticas gerais da turma.
-- Busca de alunos pelo nome.
-- Exclusão de alunos.
-- Ordenação por média.
 
 ## Regras
 
