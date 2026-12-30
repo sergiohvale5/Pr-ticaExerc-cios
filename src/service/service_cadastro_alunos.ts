@@ -2,20 +2,19 @@ import { repositoriesCadastroAlunos } from "../repositories/repositories_cadastr
 
 export async function serviceCadastroAlunos(nome: string, nota_1: string, nota_2: string){
     try{
-        const nota_aluno_1 = Number(nota_1);
 
-        const nota_aluno_2 = Number(nota_2);
+        const regexNome = /^[A-Za-zÀ-ÖØ-öø-ÿ]+(?:[ '-][A-Za-zÀ-ÖØ-öø-ÿ]+)*$/;
 
         switch(true){
-            case !nome || typeof nome !== "string":
+            case nome.length === 0 || typeof nome !== "string" || !regexNome.test(nome.trim()):
                 return {
                     message: "Nome do aluno inválido"
                 }
-            case !nota_aluno_1 || typeof nota_aluno_1 !== "number":
+            case !Number.isFinite(nota_1) || Number(nota_1) < 0 || Number(nota_2) > 10:
                 return {
                     message: "Primeira nota do aluno inválido"
                 };
-            case !nota_aluno_2 || typeof nota_aluno_2 !== "number":
+            case !Number.isFinite(nota_2) || Number(nota_2) < 0 || Number(nota_2) > 10:
                 return {
                     message: "Segunda nota do aluno inválido"
                 }
@@ -23,11 +22,11 @@ export async function serviceCadastroAlunos(nome: string, nota_1: string, nota_2
 
         const respotaQueryAlunos = await repositoriesCadastroAlunos(
             nome,
-            nota_aluno_1,
-            nota_aluno_2
+            Number(nota_1),
+            Number(nota_2)
         );
 
-        if(respotaQueryAlunos.length === 0){
+        if(!respotaQueryAlunos){
             return {
                 message: "Nenhum aluno foi cadastrado"
             }
