@@ -50,6 +50,6 @@ export async function listarAlunos(){
             return;
         }
     }catch(err){
-        console.log("Erro ao listar alunos cadastrados");
+        console.error("Erro ao listar alunos cadastrados");
     }
 }

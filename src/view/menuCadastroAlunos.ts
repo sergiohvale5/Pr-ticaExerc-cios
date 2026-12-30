@@ -1,6 +1,7 @@
 import readline from "readline";
 import { cadastrarAlunos } from "./cadastrarAlunos";
 import { listarAlunos } from "./listarAlunos";
+import { estatisticasGerais } from "./estatisticasGerais";
 
 const rl = readline.createInterface(
     {
@@ -27,7 +28,7 @@ function SelecionarOpcaoDeMenu(){
                 listarAlunos();
                 return;
             case opcao === "3":
-                console.log("3");
+                estatisticasGerais();
                 return;
             case opcao === "4":
                 rl.close();
