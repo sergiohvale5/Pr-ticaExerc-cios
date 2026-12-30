@@ -101,26 +101,6 @@ Substitua `<URL_DO_REPOSITORIO>` pela URL do seu repositório.
 ```bash
 npm install
 ```
-
-### 3. Criar o banco de dados
-
-No PostgreSQL, execute:
-
-```sql
-CREATE DATABASE gerenciamento_alunos;
-```
-
-Depois, conecte-se ao banco e crie a tabela:
-
-```sql
-CREATE TABLE IF NOT EXISTS alunos (
-    id SERIAL PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    nota_1 DECIMAL NOT NULL,
-    nota_2 DECIMAL NOT NULL
-);
-```
-
 **Observação:** o projeto possui uma migration em `src/database/migrations/001_create_alunos.ts`, mas sua execução não está integrada automaticamente à inicialização.
 
 ### 4. Configurar as variáveis de ambiente
