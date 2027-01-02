@@ -4,6 +4,11 @@ export async function listarAlunos(){
     try{
         const dadosAlunos = await controllerConsultarDadosAlunos();
 
+        if(dadosAlunos === "Nehum aluno(a) foi cadastrado(a)"){
+            console.log(dadosAlunos);
+            return;
+        }
+
         if (Array.isArray(dadosAlunos)) {
 
             const alunos = dadosAlunos.map((aluno) => {

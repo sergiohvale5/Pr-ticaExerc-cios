@@ -4,7 +4,7 @@ export async function serviceConsultarDadosAlunos(){
     try{
         const retornoQueryConsulta = await repositoriesConsultarDadosAlunos();
 
-        if(!retornoQueryConsulta){
+        if(retornoQueryConsulta.length === 0){
             return {
                 message: "Nehum aluno(a) foi cadastrado(a)"
             }

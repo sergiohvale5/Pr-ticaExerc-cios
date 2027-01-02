@@ -26,7 +26,7 @@ export async function serviceCadastroAlunos(nome: string, nota_1: string, nota_2
             Number(nota_2)
         );
 
-        if(!respotaQueryAlunos){
+        if(respotaQueryAlunos.length === 0){
             return {
                 message: "Nenhum aluno foi cadastrado"
             }

@@ -4,6 +4,11 @@ export async function estatisticasGerais() {
     try {
         const dadosAlunos = await controllerConsultarDadosAlunos();
 
+        if(dadosAlunos === "Nehum aluno(a) foi cadastrado(a)"){
+            console.log("Não há estatísticas, pois nenhum aluno(a) foi cadastrado(a)");
+            return;
+        }
+
         if(Array.isArray(dadosAlunos)){
             const totalAlunos = dadosAlunos.length
 

@@ -15,16 +15,6 @@ export const logger = winston.createLogger(
         ),
 
         transports: [
-            new winston.transports.Console(
-                {
-                    format: combine(
-                        colorize(),
-                        timestamp(),
-                        formstLogger
-                    )
-                }
-            ),
-
             new winston.transports.File({
                 filename: "logs/error.log",
                 level: "error"
